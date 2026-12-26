@@ -2,20 +2,21 @@ package pageObject;
 
 import com.codeborne.selenide.SelenideElement;
 
-import static com.codeborne.selenide.Condition.clickable;
+
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
 
 public class HomePage {
 
-    /*
-    * Кнопка залогиниться
+    /**
+    * Кнопка "Сбербанк онлайн"
     */
-    private final SelenideElement loginButton = $x("//button[@class='header-widget-sbol-button__main']");
+    private static final SelenideElement loginButton = $x("//button[@class='header-widget-sbol-button__main']");
 
     /**
-     * Ожидание и клик по кнопке Сбербанк онлайн
+     * Метод ожидания и клик по кнопке Сбербанк онлайн
      */
-    public void loginButtonClick() {
-        loginButton.shouldBe(clickable).click();
+    public static void loginButtonClick() {
+        loginButton.shouldBe(visible).click();
     }
 }

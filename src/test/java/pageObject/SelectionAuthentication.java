@@ -7,15 +7,15 @@ import static com.codeborne.selenide.Selenide.$x;
 
 public class SelectionAuthentication {
 
-    /*
+    /**
      * Кнопка "по логину и паролю"
      */
-    private final SelenideElement credentialButton = $x("//button[@aria-label='По логину и паролю']");
+    private static final SelenideElement credentialButton = $x("//button[@aria-label='По логину и паролю']");
 
-    /*
-     * Кнопка "по логину и паролю"
+    /**
+     * Клик по кнопке "по логину и паролю"
      */
-    public void CredentialButtonclick() {
+    public static void  CredentialButtonClick() {
         credentialButton.shouldBe(clickable).click();
     }
 }
