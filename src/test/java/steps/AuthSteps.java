@@ -9,8 +9,9 @@ import pageObject.SelectionAuthentication;
 
     public class AuthSteps {
 
-        @Step("Нажимаем кнопку «Сбербанк Онлайн»")
+        @Step("Открыть главное меню и кликнуть кнопку Сбербанк онлайн»")
         public void sbolButtonClick() {
+            HomePage.mainMenuButtonClick();
             HomePage.loginButtonClick();
         }
 

@@ -1,6 +1,5 @@
 package tests;
 
-import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,8 +12,8 @@ class AuthTest {
 
     private final AuthSteps authSteps = new AuthSteps();
 
-    private static final String INVALID_LOGIN = "no.such.user@test.ru";
-    private static final String INVALID_PASSWORD = "wrongPass123";
+    private static final String INVALID_LOGIN = "test@test.ru";
+    private static final String INVALID_PASSWORD = "wrongtest123";
     private static final String EXPECTED_ERROR = "Неверный логин или пароль. Если не можете войти, ";
 
 
