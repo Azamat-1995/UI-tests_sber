@@ -3,7 +3,7 @@ package pageObject;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+
 import static com.codeborne.selenide.Selenide.$x;
 
 public class LoginPage {
@@ -21,12 +21,12 @@ public class LoginPage {
     /**
      * Кнопка Войти
      */
-    private static  final SelenideElement signInButton = $x("//button[@class='ruIQmtG1nN9y75pI2I5Y fTJGKJhXbRGKZNx_OWYW CxCOHh5ZhUiIq7uFN7LE']");
+    private static  final SelenideElement signInButton = $x("//button[@data-testid='button-continue']");
 
     /**
      * Локатор ошибки
      */
-    private static final SelenideElement errorText = $x("//p[text()='Неверный логин или пароль. Если не можете войти, ']");
+    private static final SelenideElement errorText = $x("//div[@id='password-error']");
 
     /**
      * Заполняет поле emailField
@@ -63,7 +63,7 @@ public class LoginPage {
      */
 
     public static void loginShouldShowError(String expectedText) {
-        errorText.shouldBe(visible).shouldHave(text(expectedText));
+        errorText.shouldHave(text(expectedText));
     }
 
 }

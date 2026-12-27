@@ -14,7 +14,7 @@ class AuthTest {
 
     private static final String INVALID_LOGIN = "test@test.ru";
     private static final String INVALID_PASSWORD = "wrongtest123";
-    private static final String EXPECTED_ERROR = "Неверный логин или пароль. Если не можете войти, ";
+    private static final String EXPECTED_ERROR = "Неверный логин или пароль.";
 
 
     @BeforeEach
@@ -25,6 +25,7 @@ class AuthTest {
     @Test
     @DisplayName("При неверных кредах выводится ошибка")
     void shouldShowErrorForInvalidCredentials() {
+        authSteps.acceptCookieButtonOffer();
         authSteps.sbolButtonClick();
         authSteps.optionWithCredential();
         authSteps.loginAs(INVALID_LOGIN, INVALID_PASSWORD);
