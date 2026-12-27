@@ -9,10 +9,6 @@ import pageObject.SelectionAuthentication;
 
     public class AuthSteps {
 
-        @Step("Принять куки если предложено")
-        public void acceptCookieButtonOffer() {
-            HomePage.acceptCookieButton();
-        }
 
         @Step("Открыть главное меню и кликнуть кнопку Сбербанк онлайн»")
         public void sbolButtonClick() {
@@ -25,7 +21,7 @@ import pageObject.SelectionAuthentication;
             SelectionAuthentication.CredentialButtonClick();
         }
 
-        @Step("Авторизация с логином {username}")
+        @Step("Авторизация с логином {username} и принятие кук")
         public void loginAs(String username, String password) {
             LoginPage.login(username, password);
         }

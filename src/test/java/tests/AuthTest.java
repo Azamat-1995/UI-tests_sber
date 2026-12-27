@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import steps.AuthSteps;
 
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.sleep;
 
 @DisplayName("Ошибка при аутентификации с несуществующим логином и паролем")
 class AuthTest {
@@ -20,12 +21,12 @@ class AuthTest {
     @BeforeEach
     void setUp() {
         open("https://www.sberbank.ru/");
+        sleep(5000);
     }
 
     @Test
     @DisplayName("При неверных кредах выводится ошибка")
     void shouldShowErrorForInvalidCredentials() {
-        authSteps.acceptCookieButtonOffer();
         authSteps.sbolButtonClick();
         authSteps.optionWithCredential();
         authSteps.loginAs(INVALID_LOGIN, INVALID_PASSWORD);

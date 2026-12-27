@@ -2,11 +2,18 @@ package pageObject;
 
 import com.codeborne.selenide.SelenideElement;
 
+import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Condition.text;
 
 import static com.codeborne.selenide.Selenide.$x;
 
 public class LoginPage {
+
+    /**
+     * Кнопка принятия куки
+     */
+    private static final SelenideElement cookieButton = $x("//button[@type='button'][text()='Принять']");
+
 
     /**
     * Поле ввода логина
@@ -27,6 +34,16 @@ public class LoginPage {
      * Локатор ошибки
      */
     private static final SelenideElement errorText = $x("//div[@id='password-error']");
+
+    /**
+     /* Принять куки
+     */
+    public static void acceptCookieButton() {
+        if (cookieButton.exists()) {
+            cookieButton.click();
+            cookieButton.should(disappear);
+        }
+    }
 
     /**
      * Заполняет поле emailField
@@ -55,6 +72,7 @@ public class LoginPage {
     public static void login(String username, String password) {
         setEmailField(username);
         setPasswordField(password);
+        acceptCookieButton();
         signInButtonClick();
     }
 

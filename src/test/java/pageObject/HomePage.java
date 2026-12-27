@@ -4,6 +4,8 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$$x;
@@ -11,10 +13,7 @@ import static com.codeborne.selenide.Selenide.$x;
 
 public class HomePage {
 
-    /**
-     * Кнопка принятия куки
-     */
-    private static final SelenideElement cookieButton = $x("//button[@data-test-id='Button-primary-sm']");
+
     /**
      * Кнопка "Главное меню"
      */
@@ -25,15 +24,6 @@ public class HomePage {
     */
     private static final ElementsCollection loginButton = $$x("//div[text()='СберБанк Онлайн']//ancestor::button");
 
-    /**
-    /* Принять куки
-     */
-    public static void acceptCookieButton() {
-        if (cookieButton.isDisplayed()) {
-            cookieButton.click();
-            cookieButton.shouldBe(disappear);
-        }
-    }
 
     /**
      * Метод ожидания и раскрытие меню по кнопке
